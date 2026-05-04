@@ -1,0 +1,19 @@
+<!-- ရိုးရှင်းသော UI -->
+<textarea id="diaryText" placeholder="ဒီနေ့ ဘာတွေလုပ်ခဲ့လဲ..."></textarea>
+<button onclick="saveDiary()">Save</button>
+
+<div id="displayArea"></div>
+
+<script>
+  async function saveDiary() {
+    const content = document.getElementById('diaryText').value;
+    await fetch('မင်းရဲ့_backend_url/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content })
+    });
+    location.reload(); // စာမျက်နှာကို refresh လုပ်ပြီး အသစ်ပြန်ပြမယ်
+  }
+
+  // Database ထဲက စာတွေကို ပြန်ထုတ်ပြဖို့ fetch သုံးရပါမယ်
+</script>
